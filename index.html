@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rick & Morty — Universo de Personagens</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="portal-glow"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <span class="logo-icon">🛸</span>
+        <div>
+          <h1 class="logo-title">Rick &amp; Morty</h1>
+          <p class="logo-sub">Explorador do Multiverso</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#personagens">Personagens</a>
+        <a href="#api-info">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="sobre">
+    <div class="hero-content">
+      <p class="hero-badge">Série Animada · Adult Swim · 2013–presente</p>
+      <h2 class="hero-title">Bem-vindo ao<br/><span>Multiverso</span></h2>
+      <p class="hero-desc">
+        Rick and Morty é uma das séries animadas mais aclamadas da história, criada por Justin Roiland e Dan Harmon.
+        Explore centenas de personagens do universo mais caótico e genial da televisão americana.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span id="total-chars">—</span><label>Personagens</label></div>
+        <div class="stat"><span id="total-eps">126+</span><label>Episódios</label></div>
+        <div class="stat"><span id="total-pages">—</span><label>Páginas na API</label></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="portal">
+        <div class="portal-ring r1"></div>
+        <div class="portal-ring r2"></div>
+        <div class="portal-ring r3"></div>
+        <div class="portal-center">C-137</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filtros-section">
+    <div class="filtros-inner">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar personagem..." />
+      </div>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-status="">Todos</button>
+        <button class="filter-btn" data-status="alive">Vivos</button>
+        <button class="filter-btn" data-status="dead">Mortos</button>
+        <button class="filter-btn" data-status="unknown">Desconhecido</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="personagens-section" id="personagens">
+    <h2 class="section-title">Personagens</h2>
+    <div id="cards-container" class="cards-grid"></div>
+    <div id="loading" class="loading-wrap">
+      <div class="spinner"></div>
+      <p>Abrindo portal dimensional...</p>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <section class="api-section" id="api-info">
+    <div class="api-inner">
+      <h2 class="section-title">Sobre a API</h2>
+      <div class="api-cards">
+        <div class="api-card">
+          <div class="api-icon">🌐</div>
+          <h3>Endpoint Base</h3>
+          <code>https://rickandmortyapi.com/api</code>
+        </div>
+        <div class="api-card">
+          <div class="api-icon">🔓</div>
+          <h3>Autenticação</h3>
+          <p>Nenhum token necessário. A API é totalmente pública e gratuita.</p>
+        </div>
+        <div class="api-card">
+          <div class="api-icon">📦</div>
+          <h3>Formato</h3>
+          <p>Respostas em JSON com paginação de 20 itens por página.</p>
+        </div>
+        <div class="api-card">
+          <div class="api-icon">⚡</div>
+          <h3>Recursos</h3>
+          <p>Personagens, episódios e localizações disponíveis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Projeto acadêmico — UniFECAF · Dados fornecidos pela <a href="https://rickandmortyapi.com" target="_blank">Rick and Morty API</a></p>
+  </footer>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-box" class="modal-box">
+      <button id="modal-close" class="modal-close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
